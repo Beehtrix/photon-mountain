@@ -1,5 +1,5 @@
 {
- "comment": "Photon Mountain's Quality, Speed and Consumption config, from Git Crafter templates/quality/config.json at v7.0.2 plus the six Claudius tabs as [id, Name] pairs, the pack pinned by full SHA (v1.0.0). Dropped: discussions (no metrics; Discussions is off). The web tab (pages) stays on for photonmountain.co; its params arrive with the site in launch plan step 1.4. Keys: Git Crafter quality/CONFIG.md.",
+ "comment": "Photon Mountain's Quality, Speed and Consumption config, from Bastion (formerly Git Crafter) templates/quality/config.json at v7.0.2, plus the six Tekton (formerly Claudius) tabs and Pylon's (formerly Compute Crafter) Credits tab as [id, Name] pairs, because actions/pages reads this list before it checks the packs out. Each pack is pinned by full SHA: Tekton v1.1.1, Pylon v0.2.0. Dropped: discussions (no metrics; Discussions is off). The web tab (pages) stays on for photonmountain.co; its params arrive with the site in launch plan step 1.4. Keys: Bastion quality/CONFIG.md.",
  "tabs": [
   "code",
   "documentation",
@@ -18,10 +18,12 @@
   ["desktop-app", "Claude desktop app"],
   ["blockers", "Blockers"],
   ["tokens", "Tokens"],
-  ["instructions", "Instructions"]
+  ["instructions", "Instructions"],
+  ["credits", "Credits"]
  ],
  "web": true,
  "packs": [
-  "Colorado-Startups/claudius@ed5876190fa37fdffc2fd4a7467741891c5188b2"
+  "SoulCraft-Org/tekton@ed5876190fa37fdffc2fd4a7467741891c5188b2",
+  "SoulCraft-Org/pylon@1a61a98297af903cf56d17d90303020cfcf60705"
  ]
 }
