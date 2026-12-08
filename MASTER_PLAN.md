@@ -56,9 +56,56 @@ Nothing decides this today. Candidate types from existing assets: the corridor o
 
 Research on 2026-09-21 weakened the case: `claude-code-action` runs a repository skill directly after a checkout, so the plugin is not needed for CI. Its only remaining value is installability outside this repo. If no second project wants these skills, skip it and record that.
 
-### Phase F · Public presence (not drafted)
+### Phase F · Public presence: photonmountain.co (drafted 2026-11-16)
 
-Website, social channels, and launch timing are undecided everywhere in the project files. Drafting this before the cadence has run a cycle would be planning ahead of evidence. Revisit after Phase C.
+**Goal.** photonmountain.co live as a static site for people and for AI assistants, drawn only from this repo's own data, with a public scorecard.
+**Why now.** The domain photonmountain.co was registered on 2026-11-16 (`01_doctrine/brand_identity.md`). This phase was drafted the same day, ahead of Phase C, because the site reads the same verified substance a cadence would.
+**Exit.** The apex loads over HTTPS, `www` redirects, the old Pages map redirects to the new one, and the scorecard reads the live origin. The domain did not resolve on 2026-12-08 (a `curl` from the maintainer's session).
+
+```mermaid
+flowchart LR
+  W0[Wave 0<br/>CI, scorecard, brand, facts] --> W1[Wave 1<br/>skeleton, data, deploy]
+  W1 --> W2[Wave 2<br/>sections]
+  W1 --> W3[Wave 3<br/>art and motion]
+  W2 --> W4[Wave 4<br/>to goal]
+  W3 --> W4
+  W4 --> P[Preview] --> Y{Sign-off} --> L[Live]
+```
+
+| Decision | Basis |
+|---|---|
+| Astro static site in `site/`, served by a Cloudflare Worker | Matches the sibling sites; the scorecard reads `.astro` and vitest coverage |
+| The repo's files stay the one source for data | `04_tools/marker_parity.py` guards four copies; no fifth |
+| No forms, cookies or accounts. Cloudflare Web Analytics only | An information site |
+| Preview first on an unlisted, noindex workers.dev link. One sign-off, then the domain attaches | External-facing work needs sign-off (Dependencies, below) |
+| Art is AI-made paintings from the brand's art system, imported at a pinned commit, each labeled AI-made with provenance kept. No drawn vector art | Charts, maps and diagrams stay data, not art |
+| Footer line 1: "a Colorado Startups project". Line 2: "A joint effort with Colorado Compute" | `01_doctrine/brand_guidelines.md`, section 3 |
+| No election, candidate or lobbying content | The brand bars its marks from political material |
+| MapLibre bundled from npm, loaded on first touch | Version 6 is ESM only |
+| No Markdown content negotiation | It needs a plan tier this project does not use |
+
+| Wave | Steps | State, read from merged pull requests on 2026-12-08 |
+|---|---|---|
+| 0 Foundations | Workflow timeouts, the CI standard, Dependabot, docs map and health files, scorecard and Process configs, Pages, issue forms, Claude setup, gold and a type scale, a fact pass, zone and repo hardening | Merged: #35, #38, #40, #41, #44, #45, #49, #51, #54, #63, and fact passes #46, #48, #50, #55, #56, #57. Zone and repo hardening are settings, with no pull request |
+| 1 Skeleton, data, deploy | Astro scaffold, the data build (53 sites, 58 company rows, 13 anchors), the Worker config, page checks (Playwright, axe, name gate, web tab) | Merged: #59, #65, #69, #72 |
+| 2 Sections | Hero and counters, light diagram, town cards, map page, explorer, clocks and versus, the AI layer and `/data/`, a read-only `/mcp` | Merged: #77, #79, #81, #91, #93, #96, #98, #100, #102, #106 |
+| 3 Art and motion | Import paintings, crest and loop; render the region art; a hero loop; the world page; depth-layer motion | Merged: #75, #83, #87. Region art, hero loop and motion: no merged pull request found |
+| 4 To goal, then live | Split long self-tests; docs to goal; launch-day gates on every page; preview check, then sign-off; cutover | Merged: #110, #111, #112. The rest is open |
+
+| Step rule | Metric it moves |
+|---|---|
+| Issue filed when the step starts, closed by its pull request within a day | Oldest open issue |
+| Pull request says `Closes #n`, a table body under 150 words | Linked issue share, body words |
+| 200 changed lines or fewer, lockfiles aside | Pull request size |
+| Reviewed at the head commit, merged soon after green | Review at head, green to merge |
+
+| Launch check | How |
+|---|---|
+| Data whole | vitest: 53 sites, 58 rows, 13 anchors, every figure sourced; `marker_parity.py` passes |
+| Site works and is accessible | Playwright and axe in cloud CI at phone and desktop widths; a reduced-motion run shows stills |
+| Honest | `pm-fact-guardrails` on launch day, three clocks kept apart |
+| AI can use it | `/llms.txt` and a Markdown twin fetch; an MCP client lists the `/mcp` tools and reads one site |
+| Live | The apex over HTTPS, the `www` redirect and the old map redirect, read with `dig` and `curl` |
 
 ## Dependencies and standing constraints
 
@@ -72,4 +119,4 @@ Website, social channels, and launch timing are undecided everywhere in the proj
 1. **Cadence shape.** Which deliverable types, what frequency, which channels? Phase C cannot start without this.
 2. **Roster timing.** Run the row-by-row verification as its own phase, as planned here, or defer it to the first real publication event?
 3. **Packaging.** Is there a second project that would use the pm- skills? If not, Phase E is a recorded skip.
-4. **Public presence.** Draft Phase F now, or wait until the cadence has run at least one cycle?
+4. **Public presence.** Settled 2026-11-16: Phase F is drafted above, ahead of the cadence.

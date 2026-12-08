@@ -142,6 +142,16 @@
           ]
         },
         {
+          "doc": "00_project_system/process/weekly-triage.md",
+          "area": [
+            ".github/",
+            ".claude/",
+            ".githooks/",
+            "04_tools/",
+            "01_doctrine/"
+          ]
+        },
+        {
           "doc": "**",
           "area": [
             "{dir}/"
