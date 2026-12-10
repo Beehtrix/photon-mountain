@@ -1,10 +1,12 @@
 ---
 // The data page: the record as files, as plain text an assistant reads, as one prompt to paste, and as a
-// read-only MCP server (src/mcp/). Setup follows each tool's docs, read 2026-11-16.
+// read-only MCP server (src/mcp/). Full 7-app setup lives at /ai/.
 // It lists what src/ai/content.ts lists, so this page and llms.txt cannot drift apart.
 import Base from "../../layouts/Base.astro";
 import { DATA, PAGES, SITE, mdPath } from "../../ai/content";
 import { anchors, companies, figures, sites } from "../../data/corridor";
+import { csRegions } from "../../data/regions";
+import { TOOL_NAMES } from "../../mcp/server";
 
 const holds: Record<string, string> = {
   "/data/companies.json": `${companies.length} companies`,
@@ -13,22 +15,22 @@ const holds: Record<string, string> = {
   "/data/figures.json": `${figures.length} headline figures`,
   "/data/sites.json": `${sites.length} map sites`,
   "/data/corridor.geojson": `${sites.length} sites and the boundary`,
+  "/data/cs-regions.json": `${csRegions.length} Colorado Startups regions`,
 };
 const format = (path: string) => path.split(".").pop()?.toUpperCase();
 const prompt = `Read ${SITE}/llms-full.txt, the Photon Mountain record of Colorado's computing-with-light corridor. Answer from it, and give the source link it lists for each fact you use.`;
 const flow = [
   { t: "The record", s: `${companies.length} companies, ${anchors.length} anchors, ${sites.length} sites` },
   { t: "Files and text", s: `${DATA.length} files, llms.txt, ${PAGES.length} Markdown pages` },
-  { t: "Your assistant", s: "Claude, Claude Code, OpenCode or any model" },
+  { t: "Your assistant", s: "Claude, OpenCode, Devin, Zed, Goose, Copilot, Antigravity" },
 ];
 const mcpUrl = `${SITE}/mcp`;
-const tools = ["search", "list_companies", "list_anchors", "list_sites", "get_site", "get_figures"];
 const json = (v: object) => JSON.stringify(v, null, 2);
 const connect = [
   { id: "mcp-claude", who: "Claude", where: "claude.ai and the apps", steps: "Customize, then Connectors, then + Add and Add custom connector. Paste this address, choose No sign in, and add it.", code: mcpUrl },
   { id: "mcp-code", who: "Claude Code", where: "In your terminal", code: `claude mcp add --transport http photon-mountain ${mcpUrl}` },
   { id: "mcp-opencode", who: "OpenCode", where: "In opencode.json", code: json({ $schema: "https://opencode.ai/config.json", mcp: { servers: { "photon-mountain": { type: "remote", url: mcpUrl, oauth: false } } } }) },
-  { id: "mcp-opencode-v1", who: "OpenCode before V2", where: "In opencode.json", code: json({ $schema: "https://opencode.ai/config.json", mcp: { "photon-mountain": { type: "remote", url: mcpUrl, enabled: true } } }) },
+  { id: "mcp-antigravity", who: "Antigravity", where: "In ~/.gemini/config/mcp_config.json", code: `agy mcp add --type http photon-mountain ${mcpUrl}` },
 ];
 const ways = [
   { who: "Claude", how: "Paste it in claude.ai or the app, then ask." },
@@ -36,11 +38,11 @@ const ways = [
   { who: "OpenCode", how: "Paste it in a session, with any model." },
 ];
 ---
-<Base title="Connect your AI" description="Download the Photon Mountain record, point an assistant at it with one prompt, or connect Claude, Claude Code or OpenCode over MCP.">
+<Base title="Open data" description="Download the Photon Mountain record, point an assistant at it with one prompt, or connect over MCP.">
   <section class="head wrap">
     <p class="eyebrow">Open data</p>
-    <h1>Connect your AI</h1>
-    <p class="lede">The whole record as files and plain text. No sign-up, no key.</p>
+    <h1>Open data &amp; AI access</h1>
+    <p class="lede">The whole record as files and plain text. No sign-up, no key. See <a href="/ai/">all 7 AI app setups</a>.</p>
     <ol class="flow" role="list">
       {flow.map((f) => <li><b>{f.t}</b><span>{f.s}</span></li>)}
     </ol>
@@ -60,8 +62,8 @@ const ways = [
 
   <section class="block wrap" aria-labelledby="mcp">
     <h2 id="mcp">Connect over MCP</h2>
-    <p class="note">A read-only server with six tools. No key, no sign-in.</p>
-    <ul class="tools" role="list">{tools.map((t) => <li>{t}</li>)}</ul>
+    <p class="note">A read-only server with 11 tools. No key, no sign-in. <a href="/ai/">Full 7-app guide (Devin, Zed, Goose, Copilot, Antigravity)</a>.</p>
+    <ul class="tools" role="list">{TOOL_NAMES.map((t) => <li>{t}</li>)}</ul>
     <ul class="connect" role="list">
       {connect.map((c) => (
         <li>
@@ -100,7 +102,6 @@ const ways = [
 </Base>
 
 <script>
-  // Copy needs script and a clipboard, so the button shows only when both exist; the prompt stays selectable.
   const status = document.querySelector<HTMLElement>("[data-status]");
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
     if (!navigator.clipboard) continue;
@@ -109,7 +110,6 @@ const ways = [
       const text = document.getElementById(button.dataset.copy ?? "")?.textContent ?? "";
       try {
         await navigator.clipboard.writeText(text);
-        // The live region speaks; the button itself shows it, since the region may be off screen on a phone.
         if (status) status.textContent = button.dataset.done ?? "Copied.";
         const label = button.textContent;
         button.textContent = "Copied";
@@ -136,9 +136,9 @@ const ways = [
   .status { min-height: 1.5em; font-size: var(--step0); color: var(--ink-2); }
   .ways, .texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; }
   .ways li, .texts li { display: grid; gap: 0.125rem; padding: 0.75rem 1rem; background: var(--surface); border: var(--hairline) solid var(--rule); border-radius: 0.5rem; }
-  .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
   .tools li { font-family: var(--font-mono); font-size: var(--step0); padding: 0.25rem 0.625rem; border: var(--hairline) solid var(--gold); border-radius: 1rem; background: var(--surface); }
-  .connect { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin: 0; padding: 0; }
+  .connect { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
   .connect li { display: grid; gap: 0.5rem; align-content: start; justify-items: start; padding: 1rem; background: var(--surface); border: var(--hairline) solid var(--rule); border-radius: 0.5rem; }
   .connect span, .connect p { color: var(--ink-2); font-size: var(--step0); }
   .connect pre { margin: 0; width: 100%; padding: 0.75rem; background: var(--gold-wash); border-radius: 0.375rem; font-family: var(--font-mono); font-size: var(--step0); white-space: pre-wrap; overflow-wrap: anywhere; }

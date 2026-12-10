@@ -5,24 +5,27 @@
 import Base from "../../layouts/Base.astro";
 import MapPoster from "../../components/map/MapPoster.astro";
 import { sites } from "../../data/corridor";
+import { CS_REGIONS_URL, photonMountainRegion } from "../../data/regions";
 import { BUILDING_TIER, CATS, ordered } from "../../lib/mapdata";
 
 const counts = Object.fromEntries(CATS.map((c) => [c.id, sites.filter((s) => s.category === c.id).length]));
 const list = ordered(sites);
+const geo = photonMountainRegion.geography;
 const trace = "https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/regions.geojson";
 const roads = ["CO-93 / Broadway", "Pearl St / Pearl Pkwy", "Foothills Pkwy (CO-157)", "US-36", "I-25", "Park Ave / Park Ave West", "Broadway (Denver)", "6th Ave / US-6"];
+const csLoop = `${geo.roads.join(" -> ")} -> Golden`;
 ---
 <Base title="The corridor map" description="Every lab, campus, fab and station in the Photon Mountain corridor, on one map.">
   <section class="head wrap">
     <p class="eyebrow">Boulder · Golden · Arvada · Denver</p>
     <h1>The corridor map</h1>
     <ul class="figs" role="list">
-      <li><b>170</b><span>square miles inside the loop</span></li>
+      <li><b>170</b><span>square miles inside the drawn loop</span></li>
       <li><b>25.4</b><span>miles across, at its widest</span></li>
       <li><b>1.79×</b><span>Silicon Valley's US-101 and I-280 loop</span></li>
       <li><b>{sites.length}</b><span>sites built with light, energy and compute</span></li>
     </ul>
-    <p class="src">Area and width per <a href={trace}>Colorado Startups' trace of the same eight roads on US Census road lines</a>, measured 2026-11-15, with Silicon Valley's loop measured the same way. A proposal, not a legal line.</p>
+    <p class="src">Drawn polygon area and width per <a href={trace}>the eight-road corridor trace</a>, measured 2026-11-15. <a href={CS_REGIONS_URL}>Colorado Startups tightened region loop</a> ({photonMountainRegion.activity.asOf}): {geo.areaSqMi} sq mi, {geo.spanMi} mi widest span, {geo.vsSiliconValley}× Silicon Valley across {geo.roads.length} roads ({csLoop}). A proposal, not a legal line.</p>
   </section>
 
   <div class="stage wrap">
@@ -39,10 +42,10 @@ const roads = ["CO-93 / Broadway", "Pearl St / Pearl Pkwy", "Foothills Pkwy (CO-
         {CATS.map((c) => (
           <label><input type="checkbox" checked data-cat={c.id} /><span class={`sw c-${c.key}`} aria-hidden="true"></span>{c.id}<span class="count">{counts[c.id]}</span></label>
         ))}
-        <label><input type="checkbox" checked data-boundary /><span class="sw line" aria-hidden="true"></span>Corridor boundary<span class="count">8 roads</span></label>
+        <label><input type="checkbox" checked data-boundary /><span class="sw line" aria-hidden="true"></span>Corridor boundary<span class="count">{roads.length} roads</span></label>
       </fieldset>
       <details class="roads">
-        <summary>Eight roads draw the line</summary>
+        <summary>{roads.length} roads draw the line</summary>
         <ol>{roads.map((r) => <li>{r}</li>)}</ol>
       </details>
       <h2 class="eyebrow" id="sites-h">Sites</h2>

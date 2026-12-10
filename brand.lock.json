@@ -1,0 +1,14 @@
+{
+  "comment": "Pinned to Colorado-Startups/brand v5.0.0-rc.3. site/scripts/art.mjs checks every art file hash against site/art/manifest.json.",
+  "repo": "Colorado-Startups/brand",
+  "tag": "v5.0.0-rc.3",
+  "commit": "2276154b76d9532f0b781b44e1fe842611263722",
+  "files": {
+    "dist/places/boulder.jpg": "8acfdcfc6b5375ba4d31aa23a1220cc9f4eda0015e714d5e251bd0abae2d7efb",
+    "dist/places/golden.jpg": "813f343f9c98e6955f9e4e98ffbf1da1f9018954903d53531480eb264342499b",
+    "dist/places/denver.jpg": "08ce66138ee073be16d5735b34c2df379c7cf6b5435b81f7a7f2b0c52a9869dc",
+    "dist/crests/photon-mountain-512.png": "eee68746866b23c3ff4f9af2a953b6c618bc8285a7573f6e5045823f4a7fcbc3",
+    "dist/clips/photonics.webm": "1c8c08999e46aeda26b7ab66d54dbad55a72e9ec20f75fdc80eb82309984d084",
+    "dist/clips/photonics.mp4": "8579647dacdacbbcd987555299d86779b69173066e57da2738a9c2c22eecda5a"
+  }
+}

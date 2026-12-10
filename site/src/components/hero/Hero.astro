@@ -1,14 +1,24 @@
 ---
-// The first frame: the thesis, three ways in, the light loop over the Boulder painting, and the counters.
+// The first frame: the thesis, #1 of 6 standing + 4-way KPIs from data/cs-regions.json,
+// three ways in, the light loop over the Boulder painting, and the six corridor counters.
 // Every counter is computed from the record or carries its source; nothing here is typed by hand.
 import { clips, image, label, srcset, variant } from "../../lib/art";
 import { corridorAnchors } from "../../lib/home";
 import { anchors, corridorCompanies, figures, sites } from "../../data/corridor";
+import { CS_REGIONS_URL, photonMountainRegion, regionRankLabel } from "../../data/regions";
 
 const crest = image("crest");
 const poster = image("boulder");
 const clip = clips[0];
 const fig = Object.fromEntries(figures.map((f) => [f.id, f]));
+const rankLabel = regionRankLabel(photonMountainRegion);
+
+const kpis = [
+  { value: String(photonMountainRegion.counts.startups), label: "Startups" },
+  { value: String(photonMountainRegion.counts.investors), label: "Investors" },
+  { value: String(photonMountainRegion.counts.events), label: "Upcoming events" },
+  { value: String(photonMountainRegion.counts.resources), label: "Non-investor resources" },
+];
 
 const counters = [
   { value: String(corridorCompanies.length), label: "companies in the corridor", note: "Core and ring towns, from the roster", href: "/explore/" },
@@ -21,13 +31,18 @@ const counters = [
 ---
 <section class="hero wrap" aria-labelledby="hero-title" data-section="hero">
   <div class="copy">
-    <p class="eyebrow">Boulder · Golden · Arvada · Denver</p>
+    <div class="eyebrow-row">
+      <p class="eyebrow">Boulder · Golden · Arvada · Denver</p>
+      <a class="rank-badge" href={CS_REGIONS_URL}>
+        {rankLabel} Colorado Startups regions
+      </a>
+    </div>
     <h1 id="hero-title">Build with light.</h1>
     <p class="lede">The era of intelligence, built with light.</p>
     <ul class="go" role="list">
       <li><a href="/map/">See the map</a></li>
       <li><a href="/explore/">Find a lab or company</a></li>
-      <li><a href="/data/">Connect your AI</a></li>
+      <li><a href="/ai/">Connect your AI</a></li>
     </ul>
   </div>
   <figure class="frame" data-loop>
@@ -53,6 +68,22 @@ const counters = [
       </li>
     ))}
   </ul>
+  <div class="standing" data-section="standing">
+    <div class="standing-head">
+      <span class="standing-title">
+        Colorado Startups standing: <strong>{rankLabel}</strong> (score {photonMountainRegion.activity.score}, as of {photonMountainRegion.activity.asOf})
+      </span>
+      <a class="standing-link" href={CS_REGIONS_URL}>Compare all {photonMountainRegion.activity.totalRegions} regions</a>
+    </div>
+    <ul class="kpis" role="list" aria-label="Four-way region KPIs">
+      {kpis.map((k) => (
+        <li>
+          <span class="kn">{k.value}</span>
+          <span class="kl">{k.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <script>
@@ -94,8 +125,11 @@ const counters = [
 
 <style>
   .hero { display: grid; gap: 2rem; padding-block: 3.5rem 2rem; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; } .counters { grid-column: 1 / -1; } }
+  @media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; } .counters, .standing { grid-column: 1 / -1; } }
   .copy { display: grid; gap: 1rem; }
+  .eyebrow-row { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+  .rank-badge { display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; border: var(--hairline) solid var(--gold); border-radius: 999rem; background: var(--gold-wash); color: var(--ink); font-family: var(--font-mono); font-size: var(--step0); font-weight: 700; text-decoration: none; }
+  .rank-badge:hover { border-color: var(--ink); }
   .lede { font-size: var(--step3); color: var(--ink-2); }
   .go { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; margin: 0.5rem 0 0; list-style: none; }
   .go a { display: inline-block; padding: 0.75rem 1.1rem; border: var(--hairline) solid var(--rule); border-radius: 0.5rem; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
@@ -114,4 +148,12 @@ const counters = [
   .n { font: 700 var(--step6) / 1 var(--font-display); font-variant-numeric: tabular-nums; background: linear-gradient(transparent 72%, var(--gold-wash) 72%); }
   .l { font-weight: 600; }
   .s { color: var(--ink-2); font-size: var(--step0); }
+  .standing { display: grid; gap: 0.75rem; padding: 1rem 1.25rem; border: var(--hairline) solid var(--rule); border-left: 0.25rem solid var(--gold); border-radius: 0.75rem; background: var(--surface); }
+  .standing-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: baseline; font-size: var(--step0); }
+  .standing-title { color: var(--ink); }
+  .standing-link { color: var(--accent); font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
+  .kpis li { display: grid; gap: 0.15rem; padding: 0.625rem 0.75rem; border-radius: 0.5rem; background: var(--ground); }
+  .kn { font: 700 var(--step4) / 1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .kl { font-size: var(--step0); color: var(--ink-2); }
 </style>

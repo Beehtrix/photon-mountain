@@ -1,23 +1,29 @@
 {
   // photonmountain.co: the static Astro build in ./dist, served from Cloudflare Workers static assets.
   // Workers Builds deploys main on merge (root directory site/, build command `cd .. && npm ci && npm run build`,
-  // deploy command `npx wrangler deploy`). Until Paul's yes at launch plan step 4.4 the site lives only at
-  // photon-mountain-site.coloradostartups.workers.dev, kept out of search by X-Robots-Tag in public/_headers;
-  // step 4.4 adds the photonmountain.co custom domain here. No secrets live in this file. Only /mcp wakes the
-  // Worker; pages and data files are plain static assets.
+  // deploy command `npx wrangler deploy`). photonmountain.co serves the apex custom domain; workers.dev stays
+  // the preview host, kept out of search by X-Robots-Tag: noindex in public/_headers and src/worker.ts.
+  // No secrets live in this file. Only /mcp and discovery files wake the Worker; pages and data files are static assets.
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "photon-mountain-site",
   // The Colorado Startups account; the same login also sees two others, and Wrangler must never pick them.
   "account_id": "437b80fdd39fee1c4daab6da32fa5aeb",
-  // The newest date the workerd inside our pinned Wrangler supports, so wrangler dev in CI runs what deploys.
-  "compatibility_date": "2026-10-30",
+  // The newest date the workerd inside our pinned Wrangler (workerd 1.20261102.1) supports, so wrangler dev in CI runs what deploys.
+  "compatibility_date": "2026-11-02",
   // The Worker serves /mcp and its discovery files only (src/worker.ts); node:async_hooks, which the MCP handler uses, needs nodejs_compat.
   "main": "src/worker.ts",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "photonmountain.co", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/mcp", "/mcp/server-card", "/.well-known/ai-catalog.json"],
+    "run_worker_first": [
+      "/mcp",
+      "/mcp/server-card",
+      "/.well-known/ai-catalog.json",
+      "/.well-known/mcp/server-card.json",
+      "/.well-known/api-catalog"
+    ],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
@@ -25,5 +31,5 @@
   "ratelimits": [{ "name": "MCP_LIMIT", "namespace_id": "20261116", "simple": { "limit": 60, "period": 60 } }],
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true, "traces": { "enabled": true } }
 }

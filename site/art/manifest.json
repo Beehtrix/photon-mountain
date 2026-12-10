@@ -1,19 +1,19 @@
 {
-  "$comment": "The art this site shows, copied byte for byte from Colorado-Startups/brand at the commit below. The brand repo owns the art: its direction, render queue, call counter and licences (art/LICENSES.md). Every file is AI-made and carries its provenance XMP; scripts/art.mjs refuses a file whose hash differs from this list and keeps that XMP in every variant it makes. No copyright is claimed in the images (brand decision 5). Each painting names the photo it was made from (brand art/render/src/SOURCES.md); a CC BY photo's credit shows wherever the painting does.",
-  "brand_commit": "581e7e9d85e0be3ce98ddabfeb84f43cbdc680a6",
+  "$comment": "The art this site shows, copied byte for byte from Colorado-Startups/brand v5.0.0-rc.3 at the commit below. The brand repo owns the art: its direction, render queue, call counter and licences (art/LICENSES.md). Every file is AI-made and carries its provenance XMP; scripts/art.mjs refuses a file whose hash differs from this list and keeps that XMP in every variant it makes. No copyright is claimed in the images (brand decision 5). Each painting names the photo it was made from (brand art/render/src/SOURCES.md); a CC BY photo's credit shows wherever the painting does.",
+  "brand_commit": "2276154b76d9532f0b781b44e1fe842611263722",
   "label": "AI-made",
   "images": [
     {
       "id": "boulder",
       "file": "boulder.jpg",
       "brand_path": "dist/places/boulder.jpg",
-      "sha256": "2816f12e39305c407c7e400702f734c79440429f52ef3724a5971d066bf9072c",
+      "sha256": "8acfdcfc6b5375ba4d31aa23a1220cc9f4eda0015e714d5e251bd0abae2d7efb",
       "width": 1440,
       "height": 720,
       "place": "Boulder",
-      "alt": "Painting of Boulder's Flatirons as a city of light at dusk: glowing portals set in the red rock slabs, waterfalls, a great golden tree on the ridge, robed elves on stone bridges, and dragons in the starry sky.",
-      "caption": "Boulder, the research anchor, painted as a city of light.",
-      "model": "FIBO 2.0 (Bria), an edit of a public-domain photo by Jimbo Herndan",
+      "alt": "The Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs, clean-energy gliders and electric shuttles.",
+      "caption": "Boulder, the research anchor, painted as a sunlit innovation campus.",
+      "model": "Gemini Image Generation (Google), an edit of a public-domain photo by Jimbo Herndan",
       "landmark": "The Flatirons, tilted slabs of red sandstone above the town",
       "photo": {
         "by": "Jimbo Herndan",
@@ -25,13 +25,13 @@
       "id": "golden",
       "file": "golden.jpg",
       "brand_path": "dist/places/golden.jpg",
-      "sha256": "10737f40c1cdff6ec90255fe2c25e68f8ef8a72e2724e9b15dc908bf9092b3c9",
+      "sha256": "813f343f9c98e6955f9e4e98ffbf1da1f9018954903d53531480eb264342499b",
       "width": 1440,
       "height": 720,
       "place": "Golden",
-      "alt": "Painting of Golden's Table Mountain as a dwarven kingdom: a great stone gate with glowing windows cut into the cliff, armored dwarves with carts and steam engines on the road, and a stone serpent coiled in the grass by the creek.",
-      "caption": "Golden, the forge of the corridor, painted as a mountain kingdom.",
-      "model": "FIBO 2.0 (Bria), an edit of a CC BY photo of the Table Mountains",
+      "alt": "North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass, with electric rail and mountain shuttles.",
+      "caption": "Golden, the energy and fabrication anchor, painted in sandstone and solar glass.",
+      "model": "Gemini Image Generation (Google), an edit of a CC BY 2.0 photo of the Table Mountains",
       "landmark": "North and South Table Mountain, with Clear Creek",
       "photo": {
         "by": "James St. John",
@@ -43,17 +43,17 @@
       "id": "denver",
       "file": "denver.jpg",
       "brand_path": "dist/places/denver.jpg",
-      "sha256": "cb8192cc9038eb9fada893a98480ba041dd722ab1dbc0b08ba605d8f0f0404ea",
+      "sha256": "08ce66138ee073be16d5735b34c2df379c7cf6b5435b81f7a7f2b0c52a9869dc",
       "width": 1440,
       "height": 720,
       "place": "Denver",
-      "alt": "Painting of Denver's skyline and the Front Range behind a white-walled citadel with a golden great hall, knights on glowing white horses, townsfolk on the hill, white gryphons in the sky, and golden aspens.",
-      "caption": "Denver, the metro anchor, painted as a citadel of the plain.",
-      "model": "FIBO 2.0 (Bria), an edit of a public-domain USFWS photo",
+      "alt": "The downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail and photonic energy arcs.",
+      "caption": "Denver, the metro anchor, painted with electric rail and photonic energy arcs.",
+      "model": "FIBO 2.0 (Bria), an edit of a CC BY 2.0 USFWS photo",
       "landmark": "The downtown skyline below the Front Range",
       "photo": {
-        "by": "USFWS Mountain-Prairie",
-        "licence": "Public domain",
+        "by": "Rich Keen / DPRA for USFWS Mountain-Prairie",
+        "licence": "CC BY 2.0",
         "url": "https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg"
       }
     },
@@ -61,12 +61,12 @@
       "id": "crest",
       "file": "crest.png",
       "brand_path": "dist/crests/photon-mountain-512.png",
-      "sha256": "1e226de5209a9ff15098180b4b4e7b1cf88d0e306ed9118c295d684432dcc9c1",
+      "sha256": "eee68746866b23c3ff4f9af2a953b6c618bc8285a7573f6e5045823f4a7fcbc3",
       "width": 512,
       "height": 512,
       "place": "Photon Mountain",
-      "alt": "The Photon Mountain crest: a white and gold dragon of light on a violet shield, in a gold rim with golden wings.",
-      "caption": "The light dragon, Photon Mountain's crest.",
+      "alt": "The Photon Mountain crest: a gold-and-white photonic emblem on a deep violet shield, framed in Colorado Startups gold.",
+      "caption": "The Photon Mountain crest.",
       "model": "FIBO 2.0 (Bria), an edit of the Colorado Startups emblem"
     }
   ],
@@ -79,17 +79,17 @@
           "file": "light-loop.webm",
           "type": "video/webm",
           "brand_path": "dist/clips/photonics.webm",
-          "sha256": "494c8b69c52433dd6977debd54d47b2632f302b527c7226b87cff55f0d651425"
+          "sha256": "1c8c08999e46aeda26b7ab66d54dbad55a72e9ec20f75fdc80eb82309984d084"
         },
         {
           "file": "light-loop.mp4",
           "type": "video/mp4",
           "brand_path": "dist/clips/photonics.mp4",
-          "sha256": "9923f4ace75554f8a64d48c7799978c89e0af795ae563f834c222370353bdeb7"
+          "sha256": "8579647dacdacbbcd987555299d86779b69173066e57da2738a9c2c22eecda5a"
         }
       ],
       "seconds": 4.04,
-      "alt": "Looping video of the Boulder painting: the portals in the rock glow and pulse, and motes of light drift up from the lanterns.",
+      "alt": "Looping video of the Boulder painting: thin arcs of blue and gold light shimmer softly and water ripples in the channel.",
       "caption": "Light from Boulder, looped.",
       "model": "LTX-2.5 image-to-video of the Boulder painting"
     }

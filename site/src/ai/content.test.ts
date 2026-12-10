@@ -27,11 +27,15 @@ describe("the Markdown twins and the full record", () => {
     }
     expect(pageFor("/no-such-page/")).toBeUndefined();
     expect(() => pageMarkdown("nope")).toThrow();
+    expect(pageMarkdown("index")).toContain("#1 of 6");
+    expect(pageMarkdown("ai")).toContain("Antigravity");
   });
 
   it("names every company, anchor and site, and credits OpenStreetMap", () => {
     const full = llmsFull();
     for (const x of [...companies, ...anchors, ...sites]) expect(full, x.name).toContain(`**${x.name}**`);
+    expect(full).toContain("#1 of 6");
+    expect(full).toContain("CC BY 4.0");
     expect(full).toContain("© OpenStreetMap contributors");
     expect(pageMarkdown("map")).toContain("© OpenStreetMap contributors");
   });

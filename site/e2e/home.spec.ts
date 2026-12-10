@@ -24,7 +24,7 @@ test.describe("the home page", () => {
     expect(media).toEqual([]);
   });
 
-  test("shows every counter with a source line, and labels every painting AI-made", async ({ page }) => {
+  test("shows every counter with a source line, #1 of 6 standing with 4-way KPIs, and labels every painting AI-made", async ({ page }) => {
     await page.goto("/");
     const counters = page.getByRole("list", { name: "The corridor in numbers" }).locator("li");
     await expect(counters).toHaveCount(6);
@@ -32,6 +32,10 @@ test.describe("the home page", () => {
       await expect(li.locator(".n")).not.toBeEmpty();
       await expect(li.locator(".s")).not.toBeEmpty();
     }
+    await expect(page.locator(".rank-badge")).toContainText("#1 of 6");
+    await expect(page.locator(".rank-badge")).toHaveAttribute("href", "https://coloradostartups.org/regions/");
+    const kpis = page.getByRole("list", { name: "Four-way region KPIs" }).locator("li");
+    await expect(kpis).toHaveCount(4);
     const captions = page.locator("figure figcaption");
     for (const c of await captions.all()) await expect(c).toContainText("AI-made");
   });

@@ -1,0 +1,239 @@
+---
+// /ai/: connect 7 desktop AI apps to the 11-tool keyless Photon Mountain MCP server,
+// paste one prompt, or download the open data and discovery files.
+import Base from "../../layouts/Base.astro";
+import { DATA, PAGES, SITE, mdPath } from "../../ai/content";
+import { anchors, companies, figures, sites } from "../../data/corridor";
+import { csRegions } from "../../data/regions";
+import { TOOL_NAMES } from "../../mcp/server";
+
+const mcpUrl = `${SITE}/mcp`;
+const json = (v: object) => JSON.stringify(v, null, 2);
+
+const holds: Record<string, string> = {
+  "/data/companies.json": `${companies.length} companies`,
+  "/data/companies.csv": `${companies.length} companies`,
+  "/data/anchors.json": `${anchors.length} research anchors`,
+  "/data/figures.json": `${figures.length} headline figures`,
+  "/data/sites.json": `${sites.length} map sites`,
+  "/data/corridor.geojson": `${sites.length} sites and the boundary`,
+  "/data/cs-regions.json": `${csRegions.length} Colorado Startups regions`,
+};
+const format = (path: string) => path.split(".").pop()?.toUpperCase();
+const prompt = `Read ${SITE}/llms-full.txt, the Photon Mountain record of Colorado's computing-with-light corridor. Answer from it, and give the source link it lists for each fact you use.`;
+
+const flow = [
+  { t: "The record", s: `${companies.length} companies, ${anchors.length} anchors, ${sites.length} sites` },
+  { t: "11 MCP tools", s: "Read-only Streamable HTTP, no key, no sign-in" },
+  { t: "7 AI apps", s: "Claude, OpenCode, Devin, Zed, Goose, Copilot, Antigravity" },
+];
+
+interface AppCard {
+  id: string;
+  who: string;
+  where: string;
+  steps?: string;
+  code: string;
+  altId?: string;
+  altLabel?: string;
+  altCode?: string;
+}
+
+const apps: AppCard[] = [
+  {
+    id: "ai-claude",
+    who: "Claude & Claude Code",
+    where: "claude.ai, Claude Desktop, and terminal",
+    steps: "In Claude: Customize > Connectors > + Add > Add custom connector. Paste the URL below and choose No sign in. Or in terminal for Claude Code:",
+    code: `claude mcp add --transport http photon-mountain ${mcpUrl}`,
+    altId: "ai-claude-url",
+    altLabel: "MCP URL for Claude web & desktop",
+    altCode: mcpUrl,
+  },
+  {
+    id: "ai-opencode",
+    who: "OpenCode",
+    where: "opencode.json or terminal",
+    steps: "Run one command, or add to opencode.json:",
+    code: `opencode mcp add photon-mountain --url ${mcpUrl}`,
+    altId: "ai-opencode-cfg",
+    altLabel: "opencode.json",
+    altCode: json({ $schema: "https://opencode.ai/config.json", mcp: { servers: { "photon-mountain": { type: "remote", url: mcpUrl, oauth: false } } } }),
+  },
+  {
+    id: "ai-devin",
+    who: "Devin Desktop",
+    where: "~/.config/devin/mcp_config.json (macOS/Linux) or %APPDATA%\\devin\\mcp_config.json (Windows)",
+    steps: "Run in terminal, or add to ~/.config/devin/mcp_config.json (macOS/Linux) or %APPDATA%\\devin\\mcp_config.json (Windows):",
+    code: `devin mcp add -s user photon-mountain ${mcpUrl}`,
+    altId: "ai-devin-cfg",
+    altLabel: "Devin user MCP config",
+    altCode: json({ mcpServers: { "photon-mountain": { url: mcpUrl, transport: "http" } } }),
+  },
+  {
+    id: "ai-zed",
+    who: "Zed Desktop",
+    where: "Settings > AI > MCP Servers",
+    steps: "Click Add Server > Add Remote Server, paste the URL, or add to settings.json under context_servers:",
+    code: json({ context_servers: { "photon-mountain": { url: mcpUrl } } }),
+  },
+  {
+    id: "ai-goose",
+    who: "Goose Desktop",
+    where: "Extensions > Add custom extension",
+    steps: "Choose Streamable HTTP, paste the URL below with no auth headers, and save. Or run goose configure in a terminal:",
+    code: mcpUrl,
+  },
+  {
+    id: "ai-copilot",
+    who: "Copilot Desktop",
+    where: "~/.copilot/mcp-config.json or .mcp.json",
+    steps: "Open Chat > Customizations > MCP Servers > Add Server > HTTP, or save in ~/.copilot/mcp-config.json:",
+    code: json({ mcpServers: { "photon-mountain": { type: "http", url: mcpUrl, tools: ["*"] } } }),
+  },
+  {
+    id: "ai-antigravity",
+    who: "Antigravity & Gemini Desktop",
+    where: "~/.gemini/config/mcp_config.json",
+    steps: "Standardized Antigravity CLI command and ~/.gemini/config/mcp_config.json (serverUrl). For Gemini CLI, use gemini mcp add -t http photon-mountain:",
+    code: `agy mcp add --type http photon-mountain ${mcpUrl}`,
+    altId: "ai-antigravity-cfg",
+    altLabel: "~/.gemini/config/mcp_config.json",
+    altCode: json({ mcpServers: { "photon-mountain": { serverUrl: mcpUrl } } }),
+  },
+];
+
+const discovery = [
+  { path: "/.well-known/mcp/server-card.json", note: "SEP-2127 MCP Server Card" },
+  { path: "/mcp/server-card", note: "MCP Server Card endpoint" },
+  { path: "/.well-known/ai-catalog.json", note: "AI Catalog" },
+  { path: "/.well-known/api-catalog", note: "RFC 9727 API Catalog (linkset)" },
+];
+---
+<Base title="Connect your AI" description="Connect Claude, OpenCode, Devin, Zed, Goose, Copilot, Antigravity or any MCP app to Photon Mountain's 11-tool keyless MCP server.">
+  <section class="head wrap">
+    <p class="eyebrow">Open data &amp; MCP</p>
+    <h1>Connect your AI</h1>
+    <p class="lede">Seven desktop AI apps, eleven read-only MCP tools, open data files and Markdown twins. No sign-up, no key.</p>
+    <ol class="flow" role="list">
+      {flow.map((f) => <li><b>{f.t}</b><span>{f.s}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="block wrap" aria-labelledby="mcp-apps">
+    <h2 id="mcp-apps">Connect over MCP (7 apps)</h2>
+    <div class="url-row">
+      <pre id="mcp-endpoint">{mcpUrl}</pre>
+      <button type="button" class="copy" data-copy="mcp-endpoint" data-done="Copied the /mcp endpoint URL." hidden>Copy URL</button>
+    </div>
+    <p class="note">Eleven read-only tools, served over stateless 2026 Streamable HTTP. No key, no sign-in.</p>
+    <ul class="tools" role="list" aria-label="11 MCP tools">{TOOL_NAMES.map((t) => <li>{t}</li>)}</ul>
+    <p class="status" role="status" data-status></p>
+    <ul class="connect" role="list" aria-label="Desktop AI app setup">
+      {apps.map((c) => (
+        <li data-app={c.id}>
+          <b>{c.who}</b><span>{c.where}</span>
+          {c.steps && <p>{c.steps}</p>}
+          <pre id={c.id}>{c.code}</pre>
+          <button type="button" class="copy" data-copy={c.id} aria-label={`Copy the ${c.who} setup`} hidden>Copy</button>
+          {c.altCode && c.altId && (
+            <>
+              <span class="alt-label">{c.altLabel}</span>
+              <pre id={c.altId}>{c.altCode}</pre>
+              <button type="button" class="copy" data-copy={c.altId} aria-label={`Copy config: ${c.altLabel}`} hidden>Copy config</button>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block wrap" aria-labelledby="paste">
+    <h2 id="paste">Paste one prompt</h2>
+    <div class="prompt">
+      <pre id="prompt-text">{prompt}</pre>
+      <button type="button" class="copy" data-copy="prompt-text" data-done="Copied. Paste it into your assistant." hidden>Copy the prompt</button>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="files">
+    <h2 id="files">Download the record</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Data files">
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">Holds</th><th scope="col">Format</th><th scope="col">License</th></tr></thead>
+        <tbody>
+          {DATA.map((d) => (
+            <tr><td><a href={d.path}>{d.title}</a></td><td>{holds[d.path]}</td><td><span class="fmt">{format(d.path)}</span></td><td>{d.license}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The ODbL files derive from OpenStreetMap: credit "© OpenStreetMap contributors" and share a changed copy alike.</p>
+  </section>
+
+  <section class="block wrap" aria-labelledby="discovery">
+    <h2 id="discovery">Discovery and plain text</h2>
+    <ul class="texts" role="list">
+      <li><a href="/llms.txt">llms.txt</a><span>The index</span></li>
+      <li><a href="/llms-full.txt">llms-full.txt</a><span>Everything, one file</span></li>
+      {PAGES.map((p) => <li><a href={mdPath(p)}>{mdPath(p).slice(1)}</a><span>{p.title}</span></li>)}
+      {discovery.map((d) => <li><a href={d.path}>{d.path}</a><span>{d.note}</span></li>)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const status = document.querySelector<HTMLElement>("[data-status]");
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const text = document.getElementById(button.dataset.copy ?? "")?.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.textContent = button.dataset.done ?? "Copied.";
+        const label = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(() => (button.textContent = label), 2000);
+      } catch {
+        if (status) status.textContent = "Copy did not work here. Select the text and copy it instead.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .head { display: grid; gap: 1rem; padding-block: 3rem 2rem; }
+  .lede { font-size: var(--step2); color: var(--ink-2); }
+  .flow { display: grid; gap: 1.75rem; margin: 1rem 0 0; padding: 0; }
+  .flow li { position: relative; display: grid; gap: 0.25rem; padding: 1rem 1.25rem; background: var(--surface); border: var(--hairline) solid var(--rule); border-top: 0.25rem solid var(--gold); border-radius: 0.5rem; }
+  .flow li:not(:last-child)::after { content: "↓" / ""; position: absolute; left: 50%; bottom: -1.6rem; translate: -50% 0; color: var(--gold-ink); font-size: var(--step3); line-height: 1; }
+  .flow b { font-family: var(--font-display); font-size: var(--step3); }
+  .flow span, .texts span { color: var(--ink-2); font-size: var(--step0); }
+  .block { display: grid; gap: 1rem; padding-block: 2rem; border-top: var(--hairline) solid var(--rule); }
+  .url-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .url-row pre { margin: 0; padding: 0.625rem 0.875rem; background: var(--gold-wash); border-radius: 0.375rem; font-family: var(--font-mono); font-size: var(--step0); }
+  .prompt { display: grid; gap: 0.75rem; justify-items: start; padding: 1.25rem; background: var(--gold-wash); border-radius: 0.5rem; max-width: var(--measure); }
+  .prompt pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--step0); }
+  .copy { font: inherit; font-size: var(--step0); padding: 0.5rem 1rem; min-height: 2.75rem; border: var(--hairline) solid var(--accent); border-radius: 0.375rem; background: var(--surface); color: var(--accent); cursor: pointer; }
+  .status { min-height: 1.5em; font-size: var(--step0); color: var(--ink-2); }
+  .texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; }
+  .texts li { display: grid; gap: 0.125rem; padding: 0.75rem 1rem; background: var(--surface); border: var(--hairline) solid var(--rule); border-radius: 0.5rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .tools li { font-family: var(--font-mono); font-size: var(--step0); padding: 0.25rem 0.625rem; border: var(--hairline) solid var(--gold); border-radius: 1rem; background: var(--surface); }
+  .connect { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .connect li { display: grid; gap: 0.5rem; align-content: start; justify-items: start; padding: 1rem; background: var(--surface); border: var(--hairline) solid var(--rule); border-radius: 0.5rem; }
+  .connect span, .connect p { color: var(--ink-2); font-size: var(--step0); }
+  .alt-label { margin-top: 0.25rem; font-family: var(--font-mono); }
+  .connect pre { margin: 0; width: 100%; padding: 0.75rem; background: var(--gold-wash); border-radius: 0.375rem; font-family: var(--font-mono); font-size: var(--step0); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: var(--step0); }
+  th, td { text-align: left; padding: 0.625rem 0.75rem; border-bottom: var(--hairline) solid var(--rule); }
+  th { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+  .fmt { font-family: var(--font-mono); padding: 0.125rem 0.5rem; background: var(--gold-wash); border-radius: 0.25rem; }
+  .note { font-size: var(--step0); color: var(--ink-2); }
+  @media (min-width: 48rem) {
+    .flow { grid-template-columns: repeat(3, 1fr); }
+    .flow li:not(:last-child)::after { content: "→" / ""; left: auto; right: -1.4rem; bottom: auto; top: 50%; translate: 0 -50%; }
+  }
+</style>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "co.photonmountain/corridor",
+  "version": "1.1.0",
+  "title": "Photon Mountain",
+  "description": "Companies, labs, map sites, sourced figures and CS rank for Colorado's photonics corridor.",
+  "websiteUrl": "https://photonmountain.co/",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Colorado-Startups/photon-mountain"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://photonmountain.co/mcp",
+      "supportedProtocolVersions": ["2025-06-18", "2025-11-25"]
+    }
+  ]
+}

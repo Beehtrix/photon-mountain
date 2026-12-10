@@ -1,6 +1,7 @@
 # Security headers for every static asset (Cloudflare Workers static assets). Responses the Worker builds
 # itself, such as /mcp, set their own headers in code; this file does not reach them.
-# X-Robots-Tag keeps the preview out of search until Paul's yes at launch plan step 4.4, which removes it.
+# Production apex photonmountain.co is indexable; X-Robots-Tag: noindex is scoped strictly to the workers.dev host.
+# Model terms forbid training on /art/* (LICENSING.md), so catch-all omits ai-train=yes.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://tiles.openfreemap.org https://tiles.mapterhorn.com; worker-src 'self' blob:; media-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -9,4 +10,29 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
+  Content-Signal: search=yes, ai-input=yes
+
+https://photon-mountain-site.coloradostartups.workers.dev/*
   X-Robots-Tag: noindex
+
+/data/*
+  Access-Control-Allow-Origin: *
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Link: </.well-known/api-catalog>; rel="api-catalog"
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=3600
+
+/.well-known/mcp/server-card.json
+  Content-Type: application/mcp-server-card+json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=3600
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=3600

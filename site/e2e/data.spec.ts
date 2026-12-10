@@ -4,7 +4,7 @@ test.describe("the data page", () => {
   test("links every data file and every text twin, and each one answers", async ({ page, request }) => {
     await page.goto("/data/");
     const hrefs = await page.locator("table a, .texts a").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
-    expect(hrefs).toHaveLength(6 + 2 + 5);
+    expect(hrefs).toHaveLength(7 + 2 + 6);
     for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
   });
 

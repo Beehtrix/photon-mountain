@@ -13,7 +13,7 @@ describe("the art manifest", () => {
     for (const a of [...images, ...clips]) {
       expect(a.alt.length, a.id).toBeGreaterThan(40);
       expect(a.caption, a.id).not.toBe("");
-      expect(a.model, a.id).toMatch(/FIBO 2\.0|LTX-2\.5/);
+      expect(a.model, a.id).toMatch(/FIBO 2\.0|Gemini|LTX-2\.5/);
     }
   });
 
@@ -54,7 +54,7 @@ describe("the art build", () => {
     for (const v of out) {
       const meta = await sharp(v.data).metadata();
       expect(meta.format).toBe("webp");
-      expect(meta.xmp?.toString("utf8"), `${v.width}w`).toContain("FIBO 2.0 (Bria)");
+      expect(meta.xmp?.toString("utf8"), `${v.width}w`).toContain("https://coloradostartups.org/ns/art/1.0/");
     }
   });
 });

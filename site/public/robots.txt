@@ -1,5 +1,7 @@
 # Search engines and AI assistants are welcome to read every page and data file.
+# Artwork under /art/ carries model-license restrictions against model training (LICENSING.md).
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://photonmountain.co/sitemap-index.xml

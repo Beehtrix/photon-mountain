@@ -1,0 +1,29 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://photonmountain.co/",
+      "service-desc": [
+        { "href": "https://photonmountain.co/llms.txt", "type": "text/markdown" },
+        { "href": "https://photonmountain.co/llms-full.txt", "type": "text/markdown" },
+        { "href": "https://photonmountain.co/.well-known/ai-catalog.json", "type": "application/ai-catalog+json" },
+        { "href": "https://photonmountain.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" },
+        { "href": "https://photonmountain.co/mcp/server-card", "type": "application/mcp-server-card+json" }
+      ],
+      "service": [
+        { "href": "https://photonmountain.co/mcp" }
+      ],
+      "service-doc": [
+        { "href": "https://photonmountain.co/ai/", "type": "text/html" }
+      ],
+      "item": [
+        { "href": "https://photonmountain.co/data/companies.json", "type": "application/json" },
+        { "href": "https://photonmountain.co/data/companies.csv", "type": "text/csv" },
+        { "href": "https://photonmountain.co/data/anchors.json", "type": "application/json" },
+        { "href": "https://photonmountain.co/data/figures.json", "type": "application/json" },
+        { "href": "https://photonmountain.co/data/sites.json", "type": "application/json" },
+        { "href": "https://photonmountain.co/data/corridor.geojson", "type": "application/geo+json" },
+        { "href": "https://photonmountain.co/data/cs-regions.json", "type": "application/json" }
+      ]
+    }
+  ]
+}
