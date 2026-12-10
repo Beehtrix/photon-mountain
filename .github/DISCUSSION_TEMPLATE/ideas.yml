@@ -1,0 +1,35 @@
+title: "Idea: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per discussion. A maintainer turns an accepted idea into an issue.
+
+        A corridor fact needs a credible source in `02_substance/corridor_facts_and_sources.md`
+        before it counts as verified.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would change in the thesis, a draft, a map or the tooling?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it makes Photon Mountain better
+      description: Who it helps, or which claim, gap or weakness it addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links or citations for any fact the idea depends on. Leave blank if there are none yet.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched Discussions and issues for this idea.
+          required: true
